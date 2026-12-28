@@ -1,7 +1,7 @@
-build/
-dist/
-*.bin
-antigravity-sni-relay
+/build/
+/dist/
+/*.bin
+/antigravity-sni-relay
 __pycache__/
 *.pyc
 .DS_Store
