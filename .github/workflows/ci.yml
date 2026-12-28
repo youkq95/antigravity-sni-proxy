@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Go vet and race tests
+        run: |
+          go vet ./...
+          go test -v -race ./...
+
+      - name: Build static binary
+        run: make build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Python ipset generator tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Shell syntax check
+        run: bash -n scripts/antigravity-sni-proxy.sh
